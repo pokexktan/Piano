@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Piano</title>
+
+<style>
+body {
+text-align: center;
+font-family: Arial;
+background: #222;
+color: white;
+}
+
+h1 {
+margin-top: 20px;
+}
+
+.piano {
+display: flex;
+justify-content: center;
+margin-top: 40px;
+position: relative;
+}
+
+.key {
+width: 60px;
+height: 200px;
+border: 1px solid black;
+background: white;
+margin: 1px;
+cursor: pointer;
+}
+
+.key:active {
+background: #ccc;
+}
+
+.black {
+width: 40px;
+height: 120px;
+background: black;
+position: absolute;
+top: 0;
+z-index: 2;
+margin-left: -20px;
+}
+
+.black:active {
+background: #444;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎹 Simple Piano</h1>
+<p>Click keys or press keyboard (A S D F G H J)</p>
+
+<div class="piano">
+<div class="key" data-note="C"></div>
+<div class="key" data-note="D"></div>
+<div class="key" data-note="E"></div>
+<div class="key" data-note="F"></div>
+<div class="key" data-note="G"></div>
+<div class="key" data-note="A"></div>
+<div class="key" data-note="B"></div>
+</div>
+
+<script>
+// SOUND FILES (you can replace later)
+const sounds = {
+C: new Audio("https://www.soundjay.com/piano/sounds/piano-c.mp3"),
+D: new Audio("https://www.soundjay.com/piano/sounds/piano-d.mp3"),
+E: new Audio("https://www.soundjay.com/piano/sounds/piano-e.mp3"),
+F: new Audio("https://www.soundjay.com/piano/sounds/piano-f.mp3"),
+G: new Audio("https://www.soundjay.com/piano/sounds/piano-g.mp3"),
+A: new Audio("https://www.soundjay.com/piano/sounds/piano-a.mp3"),
+B: new Audio("https://www.soundjay.com/piano/sounds/piano-b.mp3"),
+};
+
+// CLICK PLAY
+document.querySelectorAll(".key").forEach(key => {
+key.addEventListener("click", () => {
+playNote(key.dataset.note);
+});
+});
+
+// KEYBOARD PLAY
+document.addEventListener("keydown", (e) => {
+const map = {
+a: "C",
+s: "D",
+d: "E",
+f: "F",
+g: "G",
+h: "A",
+j: "B"
+};
+
+if(map[e.key]) {
+playNote(map[e.key]);
+}
+});
+
+function playNote(note) {
+const sound = sounds[note];
+sound.currentTime = 0;
+sound.play();
+}
+</script>
+
+</body>
+</html>
